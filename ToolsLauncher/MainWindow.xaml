@@ -2,45 +2,56 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Tools Launcher"
-        Height="600"
-        Width="1000"
+        Height="650"
+        Width="1100"
         WindowStartupLocation="CenterScreen"
-        Background="#1E1E1E"
-        Foreground="#D4D4D4"
+        Background="#1E1F26"
+        Foreground="#FFFFFF"
         FontFamily="Segoe UI">
 
     <Window.Resources>
-        <SolidColorBrush x:Key="SidebarBackground" Color="#252526"/>
-        <SolidColorBrush x:Key="MainBackground" Color="#1E1E1E"/>
-        <SolidColorBrush x:Key="HoverBackground" Color="#3E3E42"/>
+        <SolidColorBrush x:Key="SidebarBackground" Color="#282A36"/>
+        <SolidColorBrush x:Key="MainBackground" Color="#1E1F26"/>
+
+        <SolidColorBrush x:Key="AccentMagenta" Color="#FF4081"/>
+        <SolidColorBrush x:Key="AccentCyan" Color="#00E5FF"/>
+        <SolidColorBrush x:Key="HoverBackground" Color="#3D3F4F"/>
+        <SolidColorBrush x:Key="PressedBackgroundOpac" Color="#33FF4081"/>
         <SolidColorBrush x:Key="TextPrimary" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="TextSecondary" Color="#CCCCCC"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#B0B3C6"/>
+        <SolidColorBrush x:Key="SeparatorBrush" Color="#3D3F4F"/>
 
         <Style x:Key="MenuButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
             <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Margin" Value="0,2"/>
-            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Margin" Value="10,4"/>
+            <Setter Property="Padding" Value="15,12"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="border" 
                                 Background="{TemplateBinding Background}" 
-                                CornerRadius="4" 
-                                SnapsToDevicePixels="True">
+                                CornerRadius="8" 
+                                SnapsToDevicePixels="True"
+                                BorderThickness="1"
+                                BorderBrush="Transparent">
                             <Grid>
                                 <Rectangle x:Name="Indicator" 
                                            HorizontalAlignment="Left" 
-                                           Width="3" 
-                                           Fill="#007ACC" 
+                                           Width="4" 
+                                           Height="24"
+                                           RadiusX="2" RadiusY="2"
+                                           Fill="{StaticResource AccentMagenta}" 
                                            Visibility="Collapsed"
-                                           Margin="0,4"/>
+                                           Margin="4,0,0,0"
+                                           VerticalAlignment="Center"/>
 
                                 <ContentPresenter HorizontalAlignment="Left" 
                                                   VerticalAlignment="Center" 
-                                                  Margin="15,0,0,0"/>
+                                                  Margin="20,0,0,0"/>
                             </Grid>
                         </Border>
 
@@ -49,9 +60,12 @@
                                 <Setter TargetName="border" Property="Background" Value="{StaticResource HoverBackground}"/>
                                 <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
                             </Trigger>
+
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#007ACC"/>
-                                <Setter Property="Foreground" Value="White"/>
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource PressedBackgroundOpac}"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentMagenta}"/>
+                                <Setter TargetName="Indicator" Property="Visibility" Value="Visible"/>
+                                <Setter Property="Foreground" Value="{StaticResource AccentMagenta}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -62,7 +76,7 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="260"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
@@ -73,63 +87,75 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <StackPanel Grid.Row="0" Margin="20,30,20,30">
+            <StackPanel Grid.Row="0" Margin="25,40,20,40">
                 <TextBlock Text="DEV TOOLS" 
-                           Foreground="#007ACC" 
-                           FontSize="12" 
+                           Foreground="{StaticResource AccentCyan}" 
+                           FontSize="13" 
                            FontWeight="Bold"/>
 
                 <TextBlock Text="Launcher" 
-                           Foreground="White" 
-                           FontSize="24" 
-                           FontWeight="Light"/>
+                           Foreground="{StaticResource TextPrimary}" 
+                           FontSize="28" 
+                           FontWeight="Black"/>
             </StackPanel>
 
-            <StackPanel Grid.Row="1" Margin="10,0">
-                <TextBlock Text="MENU" 
-                           Foreground="#666666" 
+            <StackPanel Grid.Row="1">
+                <TextBlock Text="MAIN MENU" 
+                           Foreground="{StaticResource TextSecondary}" 
                            FontSize="11" 
-                           FontWeight="SemiBold" 
-                           Margin="10,0,0,10"/>
+                           FontWeight="Bold"
+                           Opacity="0.7"
+                           Margin="25,0,0,15"/>
 
-                <Button Content="🖼️  Image Converter" Style="{StaticResource MenuButtonStyle}"/>
-                <Button Content="📝  Text Generator" Style="{StaticResource MenuButtonStyle}"/>
-                <Button Content="🔧  Utilities" Style="{StaticResource MenuButtonStyle}"/>
+                <Button Content="🖼️   Image Converter" Style="{StaticResource MenuButtonStyle}"/>
+                <Button Content="📝   Text Generator" Style="{StaticResource MenuButtonStyle}"/>
+                <Button Content="🔧   Utilities" Style="{StaticResource MenuButtonStyle}"/>
             </StackPanel>
 
-            <StackPanel Grid.Row="2" Margin="10,20">
-                <Separator Background="#3E3E42" Margin="10,0,10,10"/>
-                <Button Content="⚙️  Settings" Style="{StaticResource MenuButtonStyle}"/>
+            <StackPanel Grid.Row="2" Margin="0,20">
+                <Separator Background="{StaticResource SeparatorBrush}" Margin="25,0,25,15" Opacity="0.5"/>
+                <Button Content="⚙️   Settings" Style="{StaticResource MenuButtonStyle}"/>
 
-                <TextBlock Text="v1.0.0 Alpha" 
-                           Foreground="#555555" 
+                <TextBlock Text="v1.0.0 Nightly" 
+                           Foreground="{StaticResource TextSecondary}" 
                            FontSize="10" 
                            HorizontalAlignment="Center" 
-                           Margin="0,10,0,10"/>
+                           Margin="0,15,0,15"
+                           Opacity="0.6"/>
             </StackPanel>
         </Grid>
 
         <Grid Grid.Column="1" Background="{StaticResource MainBackground}">
             <Grid.RowDefinitions>
-                <RowDefinition Height="60"/>
+                <RowDefinition Height="70"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <Border Grid.Row="0" BorderBrush="#2D2D2D" BorderThickness="0,0,0,1" Padding="30,0">
-                <TextBlock Text="Dashboard" 
-                           VerticalAlignment="Center" 
-                           FontSize="18" 
-                           FontWeight="SemiBold" 
-                           Foreground="White"/>
+            <Border Grid.Row="0" BorderBrush="{StaticResource SeparatorBrush}" BorderThickness="0,0,0,1" Padding="35,0">
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                    <Rectangle Width="4" Height="24" Fill="{StaticResource AccentCyan}" RadiusX="2" RadiusY="2" Margin="0,0,10,0"/>
+                    <TextBlock Text="Dashboard" 
+                           FontSize="20" 
+                           FontWeight="Bold" 
+                           Foreground="{StaticResource TextPrimary}"/>
+                </StackPanel>
             </Border>
 
-            <ContentControl x:Name="MainContent" Grid.Row="1" Margin="30">
+            <ContentControl x:Name="MainContent" Grid.Row="1" Margin="35">
                 <Grid>
-                    <TextBlock Text="Select a tool from the sidebar to start" 
-                               HorizontalAlignment="Center" 
-                               VerticalAlignment="Center" 
-                               Foreground="#555555" 
-                               FontSize="16"/>
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="🚀" FontSize="60" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                        <TextBlock Text="Ready to Launch" 
+                                   HorizontalAlignment="Center" 
+                                   FontWeight="Bold"
+                                   FontSize="24"
+                                   Foreground="{StaticResource TextPrimary}"/>
+                        <TextBlock Text="Select a tool from the sidebar to get started." 
+                                   HorizontalAlignment="Center" 
+                                   Margin="0,10,0,0"
+                                   Foreground="{StaticResource TextSecondary}" 
+                                   FontSize="16"/>
+                    </StackPanel>
                 </Grid>
             </ContentControl>
         </Grid>
